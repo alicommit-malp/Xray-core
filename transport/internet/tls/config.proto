@@ -19,6 +19,8 @@ message Certificate {
     ENCIPHERMENT = 0;
     AUTHORITY_VERIFY = 1;
     AUTHORITY_ISSUE = 2;
+    MTLS_CLIENT_CERT = 3;
+    MTLS_CLIENT_CA = 4;
   }
 
   Usage usage = 3;
@@ -93,4 +95,6 @@ message Config {
   repeated bytes pinned_peer_cert_sha256 = 22;
 
   bool use_system_ca = 23;
+
+  string client_auth = 24;
 }
